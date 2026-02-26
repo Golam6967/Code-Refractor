@@ -34,11 +34,11 @@ public class SystemFlowRunner {
 
             if (selectedOperation == 1) {
                 System.out.println("\n\n\nAdd new seller");
-                database.getSellers().add(new Seller());
+                database.getSellers().add(edu.iutcs.cr.utils.PersonFactory.createSeller());
                 promptToViewMainMenu();
             } else if (selectedOperation == 2) {
                 System.out.println("\n\n\nAdd new customer");
-                database.getBuyers().add(new Buyer());
+                database.getBuyers().add(edu.iutcs.cr.utils.PersonFactory.createBuyer());
                 promptToViewMainMenu();
             } else if (selectedOperation == 3) {
                 System.out.println("\n\n\nAdd new vehicle");
@@ -103,19 +103,19 @@ public class SystemFlowRunner {
 
         if (vehicleType == 1) {
             System.out.println("\n\nCreate new bus");
-            newItem = new Bus();
+            newItem = edu.iutcs.cr.utils.VehicleFactory.createBus();
         } else if (vehicleType == 2) {
             System.out.println("\n\nCreate new car");
-            newItem = new Car();
+            newItem = edu.iutcs.cr.utils.VehicleFactory.createCar();
         } else if (vehicleType == 3) {
             System.out.println("\n\nCreate new hatchback");
-            newItem = new Hatchback();
+            newItem = edu.iutcs.cr.utils.VehicleFactory.createHatchback();
         } else if (vehicleType == 4) {
             System.out.println("\n\nCreate new sedan");
-            newItem = new Sedan();
+            newItem = edu.iutcs.cr.utils.VehicleFactory.createSedan();
         } else {
             System.out.println("\n\nCreate new SUV");
-            newItem = new SUV();
+            newItem = edu.iutcs.cr.utils.VehicleFactory.createSUV();
         }
 
         database.getVehicles().add(newItem);
@@ -186,7 +186,9 @@ public class SystemFlowRunner {
             }
         } while (seller == null);
 
-        Invoice invoice = new Invoice(buyer, seller, cart);
+        boolean isPaid = edu.iutcs.cr.utils.PaymentProcessor.askPayment();
+
+        Invoice invoice = new Invoice(buyer, seller, cart, isPaid);
         invoice.printInvoice();
         database.getInvoices().add(invoice);
     }

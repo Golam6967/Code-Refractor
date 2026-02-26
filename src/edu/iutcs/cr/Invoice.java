@@ -20,11 +20,11 @@ public class Invoice implements Serializable {
     private boolean isPaid;
     private final LocalDateTime dateTime;
 
-    public Invoice(Buyer buyer, Seller seller, ShoppingCart shoppingCart) {
+    public Invoice(Buyer buyer, Seller seller, ShoppingCart shoppingCart, boolean isPaid) {
         this.buyer = buyer;
         this.seller = seller;
         this.shoppingCart = shoppingCart;
-        takePayment();
+        this.isPaid = isPaid;
         markCarAsUnavailable();
         dateTime = LocalDateTime.now();
     }
@@ -39,10 +39,7 @@ public class Invoice implements Serializable {
     }
 
     public void takePayment() {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Is payment done (true/false): ");
-        this.isPaid = scanner.nextBoolean();
+        // payment handled by PaymentProcessor
     }
 
     private void markCarAsUnavailable() {

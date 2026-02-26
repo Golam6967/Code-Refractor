@@ -29,10 +29,7 @@ public class ShoppingCart implements Serializable {
     }
 
     public void addItem() {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Enter registration number of vehicle: ");
-        String registrationNumber = scanner.next();
+        String registrationNumber = edu.iutcs.cr.utils.ConsoleInput.readString("Enter registration number of vehicle: ");
 
         Vehicle vehicle = database.findVehicleByRegistrationNumber(registrationNumber);
 
@@ -45,9 +42,7 @@ public class ShoppingCart implements Serializable {
     }
 
     public void removeItem() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the registration number of the vehicle: ");
-        String registrationNumber = scanner.nextLine();
+        String registrationNumber = edu.iutcs.cr.utils.ConsoleInput.readString("Enter the registration number of the vehicle: ");
         vehicles.remove(new Vehicle(registrationNumber));
     }
 
