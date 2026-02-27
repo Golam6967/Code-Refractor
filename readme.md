@@ -6,15 +6,16 @@ This refactor centralizes input/output, removes interactive I/O from domain obje
 
 ## Files changed and code smells addressed
 
-- `src/edu/iutcs/cr/persons/Person.java`: Had interactive input in the default constructor and setters (code smell: SRP violation, hard to test). Refactor: removed interactive I/O; added parameterized constructor and non-interactive setters.
-- `src/edu/iutcs/cr/persons/Buyer.java`: Interactive input in constructor/setter (SRP, testability). Refactor: added parameterized constructor; interactive creation moved to factory.
-- `src/edu/iutcs/cr/persons/Seller.java`: Added parameterized constructor for factory creation.
-- `src/edu/iutcs/cr/vehicles/Vehicle.java`: Interactive input inside constructor and setters (SRP, duplication). Refactor: removed interactive I/O, added parameterized constructor and non-interactive setters.
-- `src/edu/iutcs/cr/vehicles/*` (Bus, Car, Hatchback, Sedan, SUV): Each subclass contained console input; moved to parameterized constructors and non-interactive setters.
-- `src/edu/iutcs/cr/ShoppingCart.java`: Used local `Scanner` repeatedly (duplication). Refactor: switched to `ConsoleInput` utility.
-- `src/edu/iutcs/cr/Invoice.java`: Performed payment input inside domain object (SRP). Refactor: removed interactive payment; now accepts payment status in constructor.
-- `src/edu/iutcs/cr/SystemFlowRunner.java`: Scattered object creation and I/O logic (Feature envy, SRP). Refactor: uses `PersonFactory`, `VehicleFactory`, and `PaymentProcessor` to centralize I/O and creation.
-- `src/edu/iutcs/cr/system/DataStore.java`: Repetitive serialization code (duplication). Refactor: extracted `readObject`/`writeObject` helpers to reduce duplication and centralize error handling.
+- `src/edu/iutcs/cr/persons/Person.java`: Had interactive input in the default constructor and setters (code smell: SRP violation, hard to test). Refactor: removed interactive I/O; added parameterized constructor and non-interactive setters. — Pattern: Factory Method
+- `src/edu/iutcs/cr/persons/Buyer.java`: Interactive input in constructor/setter (SRP, testability). Refactor: added parameterized constructor; interactive creation moved to factory. — Pattern: Factory Method
+- `src/edu/iutcs/cr/persons/Seller.java`: Added parameterized constructor for factory creation. — Pattern: Factory Method
+- `src/edu/iutcs/cr/vehicles/Vehicle.java`: Interactive input inside constructor and setters (SRP, duplication). Refactor: removed interactive I/O, added parameterized constructor and non-interactive setters. — Pattern: Factory Method
+- `src/edu/iutcs/cr/vehicles/*` (Bus, Car, Hatchback, Sedan, SUV): Each subclass contained console input; moved to parameterized constructors and non-interactive setters. — Pattern: Factory Method
+- `src/edu/iutcs/cr/ShoppingCart.java`: Used local `Scanner` repeatedly (duplication). Refactor: switched to `ConsoleInput` utility. — Pattern: Utility
+- `src/edu/iutcs/cr/Invoice.java`: Performed payment input inside domain object (SRP). Refactor: removed interactive payment; now accepts payment status in constructor. — Pattern: Strategy
+- `src/edu/iutcs/cr/SystemFlowRunner.java`: Scattered object
+
+creation and I/O logic (Feature envy, SRP). Refactor: uses `PersonFactory`, `VehicleFactory`, and `PaymentProcessor` to centralize I/O and creation. — Pattern: Facade
 
 ## New helper/factory classes (design patterns used)
 
@@ -28,16 +29,6 @@ This refactor centralizes input/output, removes interactive I/O from domain obje
 - Factory Method: `PersonFactory` and `VehicleFactory` centralize creation and isolate interactive input from domain models.
 - Utility/Facade: `ConsoleInput` and `PaymentProcessor` centralize and simplify I/O concerns.
 - Extract Method: `DataStore` extraction of `readObject`/`writeObject` reduces duplication and clarifies responsibilities.
-
-## Notes and next steps
-
-- Remaining tasks: run and compile the project to catch any API mismatches. Unit tests would be straightforward now that domain objects are non-interactive.
-- Larger refactors possible: introduce Repository pattern for data access, Dependency Injection for `SystemDatabase`/`DataStore`, and separate Console UI into its own module.
-
-If you want, I can:
-
-- Run a quick `javac` to compile and show errors.
-- Continue refactoring to add repositories and DI.
 
 ## Car Hut
 

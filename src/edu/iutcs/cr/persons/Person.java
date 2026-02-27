@@ -15,7 +15,6 @@ public class Person implements Serializable {
     private String email;
 
     public Person() {
-        // default no-interactive constructor for serialization and factories
     }
 
     public Person(String name, String id, String email) {
